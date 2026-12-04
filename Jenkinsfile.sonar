@@ -1,0 +1,19 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+
+        stage('Tests et couverture JaCoCo') {
+            steps {
+                sh 'mvn test'
+                sh 'test -s target/site/jacoco/jacoco.xml'
+                archiveArtifacts artifacts: 'target/site/jacoco/jacoco.xml'
+            }
+        }
+    }
+}
