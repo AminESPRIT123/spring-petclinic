@@ -2,6 +2,13 @@ pipeline {
     agent any
 
     stages {
+        stage('Formater le test') {
+            steps {
+                sh 'mvn spring-javaformat:apply'
+                archiveArtifacts artifacts: 'src/test/java/org/springframework/samples/petclinic/vet/VetSpecialtiesUnitTest.java'
+            }
+        }
+
         stage('Build') {
             steps {
                 sh 'mvn clean compile'
