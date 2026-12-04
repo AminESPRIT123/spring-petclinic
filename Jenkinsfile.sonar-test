@@ -1,0 +1,18 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Tester la connexion SonarQube') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        set +x
+                        curl --fail --silent --show-error \
+                          -H "Authorization: Bearer $SONAR_AUTH_TOKEN" \
+                          "$SONAR_HOST_URL/api/authentication/validate"
+                    '''
+                }
+            }
+        }
+    }
+}
